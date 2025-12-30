@@ -1,0 +1,23 @@
+{
+  "name": "PocketRunner-template",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently  \"npm run tailwind:watch\" \"npm run watch:frontend\"",
+    "tailwind:watch": "tailwindcss -i ./pb_hooks/pages/app.tailwind.css -o ./pb_hooks/pages/app.css --watch --silent",
+    "watch:frontend": "node watch-frontend.cjs",
+    "pb:dev": "concurrently \"pocketbase serve\" \"npm run tailwind:watch\" \"npm run watch:frontend\"",
+    "install-deps": "npm install && npm install lodash.debounce chokidar browser-sync --save-dev"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "browser-sync": "^2.29.0",
+    "chokidar": "^3.6.0",
+    "concurrently": "^9.0.0",
+    "daisyui": "^5.5.14",
+    "lodash.debounce": "^4.0.8",
+    "tailwindcss": "^4.1.18"
+  },
+  "dependencies": {}
+}
